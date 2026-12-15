@@ -103,6 +103,7 @@ can be run with `xvfb-run -a` in front of the command.
 
 `build.sh` uses PyInstaller (`OneTimePadUI.spec`) and works on Linux, macOS and Windows (in a MSYS2
 UCRT64 shell with `OTP_NO_VENV=1`). PyInstaller does not cross compile, every system builds its own.
+On Debian and Ubuntu PyInstaller also needs `binutils` and `libpython3-dev`.
 
 GitLab CI (`.gitlab-ci.yml`) does this for all three systems when a tag is pushed and publishes the
 archives as a release:

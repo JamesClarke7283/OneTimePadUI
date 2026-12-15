@@ -12,6 +12,13 @@ stages:
   - build
   - release
 
+# One pipeline for each push: a merge request shows the pipeline of its branch.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - when: always
+
 variables:
   # Tags of the runners that build for macOS (shell executor with Homebrew) and for Windows
   # (PowerShell). Other tags can be set in Settings > CI/CD > Variables, for example
@@ -34,7 +41,7 @@ variables:
       apt-get install -y -qq --no-install-recommends
       python3 python3-venv python3-pip python3-gi python3-gi-cairo python3-nacl
       gir1.2-gtk-4.0 libglib2.0-dev-bin adwaita-icon-theme librsvg2-common fonts-dejavu-core
-      binutils xvfb xauth
+      binutils libpython3-dev xvfb xauth
 
 .build:
   stage: build
