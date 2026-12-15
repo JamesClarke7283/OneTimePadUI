@@ -13,7 +13,7 @@ COPYRIGHT = "\n".join([
     "Copyright © 2021 Shaina Anthony",
 ])
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 
 WEBSITE = "https://gitlab.com/jc1234/onetimepadgtk/"
 

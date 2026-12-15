@@ -4,7 +4,7 @@ from setuptools import setup
 
 setup(
     name='One Time Pad UI',
-    version='v2.0.0',
+    version='v2.1.0',
     packages=['UI', 'Core', 'Core.Crypto', 'Core.Crypto.Keys', 'Core.Crypto.Primitives', 'Core.Constants', 'Tests',
               'Tests.OTP', 'Tests.Keys', 'Tests.Primitives', 'Tests.Primitives.Vernam', 'Tests.Primitives.Conversion'],
     url='https://git.james-clarke.ynh.fr/james/OneTimePadUI',
