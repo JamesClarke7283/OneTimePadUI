@@ -1,27 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE)
+import os
+
 import gi
 
+gi.require_version('Gtk', '4.0')
+
+from gi.repository import Gtk
+
+from UI.Context import app_settings, RESOURCE_PREFIX
+from UI import AboutDialog, HelpDialog
+from UI.ThemeLoader import load_theme
+from Core import RNGDevice
 from Core.Constants.Help import SETTINGS
 from Core.Constants import Config
 from Core.Settings import CharsetTypes, write
-from UI import AboutDialog, HelpDialog
-from UI.ThemeLoader import load_theme
-
-import os
-
-gi.require_version('Gtk', '3.0')
-gi.require_version('Gio', '2.0')
-
-from gi.repository import Gio
-from gi.repository import Gtk
-
-from main import app_settings, resource
-from Core import RNGDevice
-
-Gio.Resource._register(resource)
 
 
-@Gtk.Template(resource_path="/org/onetimepadui/UI/interfaces/SettingsDialog.ui")
-class SettingsDialog(Gtk.Dialog):
+@Gtk.Template(resource_path=RESOURCE_PREFIX + "/UI/interfaces/SettingsDialog.ui")
+class SettingsDialog(Gtk.Window):
     __gtype_name__ = "SettingsDialog"
 
     text_upper_lower_num_spc_punc = Gtk.Template.Child()
@@ -38,65 +35,77 @@ class SettingsDialog(Gtk.Dialog):
     code_custom_btn = Gtk.Template.Child()
     code_custom = Gtk.Template.Child()
 
-    rng_device_combo_box = Gtk.Template.Child()
+    rng_device_drop_down = Gtk.Template.Child()
+    rng_device_list = Gtk.Template.Child()
     has_padding = Gtk.Template.Child()
-    theme_combo_box = Gtk.Template.Child()
+    theme_drop_down = Gtk.Template.Child()
     has_pretty_print = Gtk.Template.Child()
 
-    def __init__(self):
-        super().__init__()
-        self.init_template()
+    def __init__(self, application=None):
+        super().__init__(application=application)
+
+        # Lets the (long) device list be filtered by typing in the drop down's search entry
+        self.rng_device_drop_down.set_expression(Gtk.PropertyExpression.new(Gtk.StringObject, None, "string"))
 
         if os.name == "posix":
-            dev_list = RNGDevice.list()
-            for dev_index in range(1, len(dev_list)):
-                self.rng_device_combo_box.append(str(dev_index), str(dev_list[dev_index]))
+            for device in RNGDevice.list():
+                self.rng_device_list.append(str(device))
         else:
-            self.rng_device_combo_box.props.button_sensitivity = Gtk.SensitivityType.OFF
+            self.rng_device_drop_down.set_sensitive(False)
 
         self.load_config()
 
     def load_config(self):
-        self.has_pretty_print.do_state_set(self.has_pretty_print, app_settings.has_pretty_print)
-        self.has_padding.do_state_set(self.has_padding, app_settings.has_padding)
+        self.has_pretty_print.set_active(app_settings.has_pretty_print)
+        self.has_padding.set_active(app_settings.has_padding)
 
         self.code_custom.set_text(",".join(app_settings.code_charset_custom))
         self.text_custom.set_text(",".join(app_settings.text_charset_custom))
 
         match app_settings.text_charset:
             case CharsetTypes.UPPER_LOWER_NUMERIC_PUNC_SPC:
-                self.text_upper_lower_num_spc_punc.do_clicked(self.text_upper_lower_num_spc_punc)
+                self.text_upper_lower_num_spc_punc.set_active(True)
             case CharsetTypes.UPPER_LOWER_NUMERIC:
-                self.text_upper_lower_num.do_clicked(self.text_upper_lower_num)
+                self.text_upper_lower_num.set_active(True)
             case CharsetTypes.UPPER_NUMERIC:
-                self.text_upper_num.do_clicked(self.text_upper_num)
+                self.text_upper_num.set_active(True)
             case CharsetTypes.NUMERIC:
-                self.text_numerical.do_clicked(self.text_numerical)
+                self.text_numerical.set_active(True)
             case _:
-                self.text_custom_btn.do_clicked(self.text_custom_btn)
-                self.text_custom_btn.do_clicked(self.text_custom_btn)
+                self.text_custom_btn.set_active(True)
 
         match app_settings.code_charset:
             case CharsetTypes.EMOJI:
-                self.code_emoji.do_clicked(self.code_emoji)
+                self.code_emoji.set_active(True)
             case CharsetTypes.UPPER_LOWER_NUMERIC:
-                self.code_upper_lower_num.do_clicked(self.code_upper_lower_num)
+                self.code_upper_lower_num.set_active(True)
             case CharsetTypes.UPPER_NUMERIC:
-                self.code_upper_num.do_clicked(self.code_upper_num)
+                self.code_upper_num.set_active(True)
             case CharsetTypes.NUMERIC:
-                self.code_numerical.do_clicked(self.code_numerical)
+                self.code_numerical.set_active(True)
             case _:
-                self.code_custom_btn.do_clicked(self.code_custom_btn)
-                self.code_custom_btn.do_clicked(self.code_custom_btn)
+                self.code_custom_btn.set_active(True)
 
-        if app_settings.theme_id == 2:
-            self.theme_combo_box.set_active_id("2")
-        elif app_settings.theme_id == 1:
-            self.theme_combo_box.set_active_id("1")
+        self.select_rng_device(app_settings.rng_device_path)
 
-        self.rng_device_combo_box.set_active_id(str(app_settings.rng_device_id))
-        self.theme_combo_box.set_active_id(str(app_settings.theme_id))
+        theme_id = str(app_settings.theme_id)
+        self.theme_drop_down.set_selected(int(theme_id) if theme_id in ("1", "2") else 0)
         load_theme()
+
+    def select_rng_device(self, device_path):
+        """Selects the saved RNG device by its path, the order of the device list is not stable between runs."""
+        if device_path is None or device_path == "None":
+            self.rng_device_drop_down.set_selected(0)
+            return
+
+        for position in range(self.rng_device_list.get_n_items()):
+            if self.rng_device_list.get_string(position) == device_path:
+                self.rng_device_drop_down.set_selected(position)
+                return
+
+        # Keep a saved device that is not in the list (anymore) instead of silently dropping it
+        self.rng_device_list.append(device_path)
+        self.rng_device_drop_down.set_selected(self.rng_device_list.get_n_items() - 1)
 
     @Gtk.Template.Callback()
     def onAboutClicked(self, button):
@@ -112,59 +121,73 @@ class SettingsDialog(Gtk.Dialog):
         HelpDialog.main(self, SETTINGS)
 
     @Gtk.Template.Callback()
-    def onRNGDeviceComboboxChanged(self, combobox):
-        app_settings.rng_device_path = combobox.get_active_text()
-        app_settings.rng_device_id = combobox.get_active_id()
+    def onRNGDeviceChanged(self, drop_down, param):
+        device = drop_down.get_selected_item()
+        if device is None:
+            return
+
+        app_settings.rng_device_path = device.get_string()
+        app_settings.rng_device_id = str(drop_down.get_selected())
 
     @Gtk.Template.Callback()
-    def onTextUpperLowerNumSPCPuncClicked(self, button):
-        app_settings.text_charset = CharsetTypes.UPPER_LOWER_NUMERIC_PUNC_SPC
-        self.text_custom.set_editable(False)
+    def onTextUpperLowerNumSPCPuncToggled(self, button):
+        if button.get_active():
+            app_settings.text_charset = CharsetTypes.UPPER_LOWER_NUMERIC_PUNC_SPC
+            self.text_custom.set_editable(False)
 
     @Gtk.Template.Callback()
-    def onTextUpperLowerNumClicked(self, button):
-        app_settings.text_charset = CharsetTypes.UPPER_LOWER_NUMERIC
-        self.text_custom.set_editable(False)
+    def onTextUpperLowerNumToggled(self, button):
+        if button.get_active():
+            app_settings.text_charset = CharsetTypes.UPPER_LOWER_NUMERIC
+            self.text_custom.set_editable(False)
 
     @Gtk.Template.Callback()
-    def onTextUpperNumClicked(self, button):
-        app_settings.text_charset = CharsetTypes.UPPER_NUMERIC
-        self.text_custom.set_editable(False)
+    def onTextUpperNumToggled(self, button):
+        if button.get_active():
+            app_settings.text_charset = CharsetTypes.UPPER_NUMERIC
+            self.text_custom.set_editable(False)
 
     @Gtk.Template.Callback()
-    def onTextNumericalClicked(self, button):
-        app_settings.text_charset = CharsetTypes.NUMERIC
-        self.text_custom.set_editable(False)
+    def onTextNumericalToggled(self, button):
+        if button.get_active():
+            app_settings.text_charset = CharsetTypes.NUMERIC
+            self.text_custom.set_editable(False)
 
     @Gtk.Template.Callback()
-    def onTextCustomBtnClicked(self, button):
-        app_settings.text_charset = CharsetTypes.CUSTOM
-        self.text_custom.set_editable(True)
+    def onTextCustomBtnToggled(self, button):
+        if button.get_active():
+            app_settings.text_charset = CharsetTypes.CUSTOM
+            self.text_custom.set_editable(True)
 
     @Gtk.Template.Callback()
-    def onCodeUpperLowerNumClicked(self, button):
-        app_settings.code_charset = CharsetTypes.UPPER_LOWER_NUMERIC
-        self.code_custom.set_editable(False)
+    def onCodeUpperLowerNumToggled(self, button):
+        if button.get_active():
+            app_settings.code_charset = CharsetTypes.UPPER_LOWER_NUMERIC
+            self.code_custom.set_editable(False)
 
     @Gtk.Template.Callback()
-    def onCodeUpperNumClicked(self, button):
-        app_settings.code_charset = CharsetTypes.UPPER_NUMERIC
-        self.code_custom.set_editable(False)
+    def onCodeUpperNumToggled(self, button):
+        if button.get_active():
+            app_settings.code_charset = CharsetTypes.UPPER_NUMERIC
+            self.code_custom.set_editable(False)
 
     @Gtk.Template.Callback()
-    def onCodeNumericalClicked(self, button):
-        app_settings.code_charset = CharsetTypes.NUMERIC
-        self.code_custom.set_editable(False)
+    def onCodeNumericalToggled(self, button):
+        if button.get_active():
+            app_settings.code_charset = CharsetTypes.NUMERIC
+            self.code_custom.set_editable(False)
 
     @Gtk.Template.Callback()
-    def onCodeEmojiClicked(self, button):
-        app_settings.code_charset = CharsetTypes.EMOJI
-        self.code_custom.set_editable(False)
+    def onCodeEmojiToggled(self, button):
+        if button.get_active():
+            app_settings.code_charset = CharsetTypes.EMOJI
+            self.code_custom.set_editable(False)
 
     @Gtk.Template.Callback()
-    def onCodeCustomBtnClicked(self, button):
-        app_settings.code_charset = CharsetTypes.CUSTOM
-        self.code_custom.set_editable(True)
+    def onCodeCustomBtnToggled(self, button):
+        if button.get_active():
+            app_settings.code_charset = CharsetTypes.CUSTOM
+            self.code_custom.set_editable(True)
 
     @Gtk.Template.Callback()
     def onHasPaddingStateSet(self, switch, state):
@@ -183,13 +206,11 @@ class SettingsDialog(Gtk.Dialog):
         app_settings.code_charset_custom = self.code_custom.get_text().split(",")
 
     @Gtk.Template.Callback()
-    def OnThemeComboBoxChanged(self, combo_box):
-        app_settings.theme_id = combo_box.get_active_id()
+    def onThemeChanged(self, drop_down, param):
+        app_settings.theme_id = str(drop_down.get_selected())
         load_theme()
 
 
-def main():
-    dialog = SettingsDialog()
-    dialog.show()
-
-    Gtk.main()
+def main(parent):
+    dialog = SettingsDialog(parent.get_application())
+    dialog.present()

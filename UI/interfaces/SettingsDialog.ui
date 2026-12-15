@@ -1,608 +1,376 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated with glade 3.38.2 -->
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Cambalache 1.2.0 -->
 <interface>
-  <requires lib="gtk+" version="3.24"/>
-  <object class="GtkImage" id="image1">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/help.ico</property>
-  </object>
-  <object class="GtkImage" id="image2">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/info.ico</property>
-  </object>
-  <object class="GtkImage" id="image3">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/save.ico</property>
-  </object>
-  <template class="SettingsDialog" parent="GtkDialog">
-    <property name="can-focus">False</property>
-    <property name="title" translatable="yes">Preferences</property>
-    <property name="default-width">320</property>
-    <property name="default-height">260</property>
-    <property name="icon">assets/icons/lock.ico</property>
-    <property name="type-hint">dialog</property>
-    <child internal-child="vbox">
+  <!-- interface-name SettingsDialog.ui -->
+  <!-- interface-copyright 2021-2022, 2026 James David Clarke; 2021 Leo Spratt; 2021 Ryan Jones; 2021 Shaina Anthony -->
+  <!-- interface-authors James David Clarke, Leo Spratt, Ryan Jones, Shaina Anthony -->
+  <!-- interface-license-id gpl_3_0 -->
+  <requires lib="gtk" version="4.10"/>
+  <template class="SettingsDialog" parent="GtkWindow">
+    <property name="child">
       <object class="GtkBox">
-        <property name="can-focus">False</property>
         <property name="orientation">vertical</property>
         <property name="spacing">2</property>
-        <child internal-child="action_area">
-          <object class="GtkButtonBox">
-            <property name="can-focus">False</property>
-            <property name="layout-style">end</property>
-            <child>
-              <object class="GtkButton" id="btn_help">
-                <property name="label">Help</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image1</property>
-                <signal name="clicked" handler="onHelpClicked" swapped="no"/>
-              </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">0</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkButton" id="about">
-                <property name="label">About</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image2</property>
-                <signal name="clicked" handler="onAboutClicked" swapped="no"/>
-              </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">1</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkButton" id="SaveButton">
-                <property name="label">Save</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image3</property>
-                <signal name="clicked" handler="onSaveClicked" swapped="no"/>
-              </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">2</property>
-              </packing>
-            </child>
-            <child>
-              <placeholder/>
-            </child>
-          </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-            <property name="position">0</property>
-          </packing>
-        </child>
         <child>
           <object class="GtkNotebook">
-            <property name="visible">True</property>
-            <property name="can-focus">True</property>
+            <property name="vexpand">True</property>
             <child>
-              <object class="GtkBox" id="CharsetBox">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="orientation">vertical</property>
-                <property name="spacing">25</property>
-                <child>
-                  <object class="GtkFrame" id="textCharsetFrame">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="label-xalign">0</property>
-                    <property name="shadow-type">none</property>
+              <object class="GtkNotebookPage">
+                <property name="child">
+                  <object class="GtkBox" id="CharsetBox">
+                    <property name="margin-bottom">5</property>
+                    <property name="margin-end">6</property>
+                    <property name="margin-start">6</property>
+                    <property name="margin-top">5</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">25</property>
                     <child>
-                      <object class="GtkBox">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
+                      <object class="GtkBox" id="textCharsetFrame">
                         <property name="orientation">vertical</property>
                         <child>
-                          <object class="GtkBox">
-                            <property name="visible">True</property>
-                            <property name="can-focus">False</property>
-                            <property name="orientation">vertical</property>
-                            <child>
-                              <object class="GtkRadioButton" id="text_upper_lower_num_spc_punc">
-                                <property name="label" translatable="yes">Upper Case, Lowercase, Num, SPC,Punctuation</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                                <property name="group">text_upper_lower_num</property>
-                                <signal name="clicked" handler="onTextUpperLowerNumSPCPuncClicked" swapped="no"/>
-                              </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">0</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkRadioButton" id="text_upper_lower_num">
-                                <property name="label" translatable="yes">Upper Case, Lowercase, Numerical</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="active">True</property>
-                                <property name="draw-indicator">True</property>
-                                <signal name="clicked" handler="onTextUpperLowerNumClicked" swapped="no"/>
-                              </object>
-                              <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkRadioButton" id="text_upper_num">
-                                <property name="label" translatable="yes">Uppercase, Numerical</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                                <property name="group">text_upper_lower_num</property>
-                                <signal name="clicked" handler="onTextUpperNumClicked" swapped="no"/>
-                              </object>
-                              <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">2</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkRadioButton" id="text_numerical">
-                                <property name="label" translatable="yes">Numerical</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                                <property name="group">text_upper_lower_num</property>
-                                <signal name="clicked" handler="onTextNumericalClicked" swapped="no"/>
-                              </object>
-                              <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">3</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkRadioButton" id="text_custom_btn">
-                                <property name="label" translatable="yes">Custom</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                                <property name="group">text_upper_lower_num</property>
-                                <signal name="clicked" handler="onTextCustomBtnClicked" swapped="no"/>
-                              </object>
-                              <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">4</property>
-                              </packing>
-                            </child>
+                          <object class="GtkLabel" id="Charset1">
+                            <property name="label" translatable="yes">Text Charset</property>
+                            <property name="margin-bottom">5</property>
+                            <property name="margin-end">5</property>
+                            <property name="margin-start">5</property>
+                            <property name="margin-top">5</property>
+                            <property name="xalign">0</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="text_upper_lower_num_spc_punc">
+                            <property name="group">text_upper_lower_num</property>
+                            <property name="label" translatable="yes">Upper Case, Lowercase, Num, SPC,Punctuation</property>
+                            <signal name="toggled" handler="onTextUpperLowerNumSPCPuncToggled"/>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="text_upper_lower_num">
+                            <property name="active">True</property>
+                            <property name="label" translatable="yes">Upper Case, Lowercase, Numerical</property>
+                            <signal name="toggled" handler="onTextUpperLowerNumToggled"/>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="text_upper_num">
+                            <property name="group">text_upper_lower_num</property>
+                            <property name="label" translatable="yes">Uppercase, Numerical</property>
+                            <signal name="toggled" handler="onTextUpperNumToggled"/>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="text_numerical">
+                            <property name="group">text_upper_lower_num</property>
+                            <property name="label" translatable="yes">Numerical</property>
+                            <signal name="toggled" handler="onTextNumericalToggled"/>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="text_custom_btn">
+                            <property name="group">text_upper_lower_num</property>
+                            <property name="label" translatable="yes">Custom</property>
+                            <signal name="toggled" handler="onTextCustomBtnToggled"/>
+                          </object>
                         </child>
                         <child>
                           <object class="GtkEntry" id="text_custom">
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
                             <property name="editable">False</property>
-                            <property name="invisible-char">●</property>
+                            <property name="input-hints">emoji</property>
                             <property name="text" translatable="yes">Custom</property>
-                            <property name="input-hints">GTK_INPUT_HINT_EMOJI | GTK_INPUT_HINT_NONE</property>
-                            <signal name="changed" handler="onTextCustomChanged" swapped="no"/>
+                            <signal name="changed" handler="onTextCustomChanged"/>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                       </object>
                     </child>
-                    <child type="label">
-                      <object class="GtkLabel" id="Charset1">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="xpad">5</property>
-                        <property name="ypad">5</property>
-                        <property name="label" translatable="yes">Text Charset</property>
-                      </object>
-                    </child>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="padding">5</property>
-                    <property name="position">0</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkFrame" id="codeCharsetFrame">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="label-xalign">0</property>
-                    <property name="shadow-type">none</property>
                     <child>
-                      <object class="GtkBox">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
+                      <object class="GtkBox" id="codeCharsetFrame">
                         <property name="orientation">vertical</property>
                         <child>
-                          <object class="GtkBox">
-                            <property name="visible">True</property>
-                            <property name="can-focus">False</property>
-                            <property name="orientation">vertical</property>
-                            <child>
-                              <object class="GtkRadioButton" id="code_upper_lower_num">
-                                <property name="label" translatable="yes">Upper Case, Lowercase, Numerical</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                                <property name="group">code_numerical</property>
-                                <signal name="clicked" handler="onCodeUpperLowerNumClicked" swapped="no"/>
-                              </object>
-                              <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">0</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkRadioButton" id="code_upper_num">
-                                <property name="label" translatable="yes">Uppercase, Numerical</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                                <property name="group">code_numerical</property>
-                                <signal name="clicked" handler="onCodeUpperNumClicked" swapped="no"/>
-                              </object>
-                              <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkRadioButton" id="code_numerical">
-                                <property name="label" translatable="yes">Numerical</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="active">True</property>
-                                <property name="draw-indicator">True</property>
-                                <signal name="clicked" handler="onCodeNumericalClicked" swapped="no"/>
-                              </object>
-                              <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">2</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkRadioButton" id="code_emoji">
-                                <property name="label" translatable="yes">Emoji</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                                <property name="group">code_numerical</property>
-                                <signal name="clicked" handler="onCodeEmojiClicked" swapped="no"/>
-                              </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">3</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkRadioButton" id="code_custom_btn">
-                                <property name="label" translatable="yes">Custom</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="receives-default">False</property>
-                                <property name="draw-indicator">True</property>
-                                <property name="group">code_numerical</property>
-                                <signal name="clicked" handler="onCodeCustomBtnClicked" swapped="no"/>
-                              </object>
-                              <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">4</property>
-                              </packing>
-                            </child>
+                          <object class="GtkLabel" id="codeCharse">
+                            <property name="label" translatable="yes">Code Charset</property>
+                            <property name="margin-bottom">5</property>
+                            <property name="margin-end">5</property>
+                            <property name="margin-start">5</property>
+                            <property name="margin-top">5</property>
+                            <property name="xalign">0</property>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="code_upper_lower_num">
+                            <property name="group">code_numerical</property>
+                            <property name="label" translatable="yes">Upper Case, Lowercase, Numerical</property>
+                            <signal name="toggled" handler="onCodeUpperLowerNumToggled"/>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="code_upper_num">
+                            <property name="group">code_numerical</property>
+                            <property name="label" translatable="yes">Uppercase, Numerical</property>
+                            <signal name="toggled" handler="onCodeUpperNumToggled"/>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="code_numerical">
+                            <property name="active">True</property>
+                            <property name="label" translatable="yes">Numerical</property>
+                            <signal name="toggled" handler="onCodeNumericalToggled"/>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="code_emoji">
+                            <property name="group">code_numerical</property>
+                            <property name="label" translatable="yes">Emoji</property>
+                            <signal name="toggled" handler="onCodeEmojiToggled"/>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="code_custom_btn">
+                            <property name="group">code_numerical</property>
+                            <property name="label" translatable="yes">Custom</property>
+                            <signal name="toggled" handler="onCodeCustomBtnToggled"/>
+                          </object>
                         </child>
                         <child>
                           <object class="GtkEntry" id="code_custom">
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
                             <property name="editable">False</property>
-                            <property name="invisible-char">●</property>
+                            <property name="input-hints">emoji</property>
                             <property name="text" translatable="yes">Custom</property>
-                            <property name="input-hints">GTK_INPUT_HINT_EMOJI | GTK_INPUT_HINT_NONE</property>
-                            <signal name="changed" handler="onCodeCustomChanged" swapped="no"/>
+                            <signal name="changed" handler="onCodeCustomChanged"/>
                           </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">False</property>
-                            <property name="position">1</property>
-                          </packing>
                         </child>
                       </object>
                     </child>
-                    <child type="label">
-                      <object class="GtkLabel" id="codeCharse">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="xpad">5</property>
-                        <property name="ypad">5</property>
-                        <property name="label" translatable="yes">Code Charset</property>
-                      </object>
-                    </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="padding">5</property>
-                    <property name="position">1</property>
-                  </packing>
-                </child>
+                </property>
+                <property name="tab">
+                  <object class="GtkLabel">
+                    <property name="label" translatable="yes">Charset</property>
+                  </object>
+                </property>
               </object>
-            </child>
-            <child type="tab">
-              <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="label" translatable="yes">Charset</property>
-              </object>
-              <packing>
-                <property name="tab-fill">False</property>
-              </packing>
             </child>
             <child>
-              <object class="GtkBox" id="SecurityBox">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="orientation">vertical</property>
-                <property name="spacing">25</property>
-                <child>
-                  <object class="GtkFrame" id="RNGDeviceFrame">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="label-xalign">0</property>
-                    <property name="shadow-type">none</property>
+              <object class="GtkNotebookPage">
+                <property name="child">
+                  <object class="GtkBox" id="SecurityBox">
+                    <property name="margin-bottom">5</property>
+                    <property name="margin-end">6</property>
+                    <property name="margin-start">6</property>
+                    <property name="margin-top">5</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">25</property>
                     <child>
-                      <object class="GtkAlignment">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="left-padding">12</property>
+                      <object class="GtkBox" id="RNGDeviceFrame">
+                        <property name="orientation">vertical</property>
                         <child>
-                          <object class="GtkComboBoxText" id="rng_device_combo_box">
-                            <property name="visible">True</property>
-                            <property name="can-focus">False</property>
-                            <property name="active">0</property>
-                            <property name="has-entry">True</property>
-                            <items>
-                              <item id="0" translatable="yes">None</item>
-                            </items>
-                            <signal name="changed" handler="onRNGDeviceComboboxChanged" swapped="no"/>
-                            <child internal-child="entry">
-                              <object class="GtkEntry">
-                                <property name="can-focus">False</property>
+                          <object class="GtkLabel" id="rngDeviceFrame">
+                            <property name="label" translatable="yes">RNG Device</property>
+                            <property name="margin-bottom">5</property>
+                            <property name="margin-end">5</property>
+                            <property name="margin-start">5</property>
+                            <property name="margin-top">5</property>
+                            <property name="xalign">0</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkDropDown" id="rng_device_drop_down">
+                            <property name="enable-search">True</property>
+                            <property name="margin-start">12</property>
+                            <property name="model">
+                              <object class="GtkStringList" id="rng_device_list">
+                                <items>
+                                  <item translatable="yes">None</item>
+                                </items>
                               </object>
-                            </child>
+                            </property>
+                            <signal name="notify::selected" handler="onRNGDeviceChanged"/>
                           </object>
                         </child>
                       </object>
                     </child>
-                    <child type="label">
-                      <object class="GtkLabel" id="rngDeviceFrame">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="xpad">5</property>
-                        <property name="ypad">5</property>
-                        <property name="label" translatable="yes">RNG Device</property>
-                      </object>
-                    </child>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkFrame" id="hasPaddingFrame">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="label-xalign">0</property>
-                    <property name="shadow-type">none</property>
                     <child>
-                      <object class="GtkAlignment">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="left-padding">12</property>
+                      <object class="GtkBox" id="hasPaddingFrame">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">5</property>
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="label" translatable="yes">Message Padding</property>
+                            <property name="margin-start">5</property>
+                            <property name="xalign">0</property>
+                          </object>
+                        </child>
                         <child>
                           <object class="GtkSwitch" id="has_padding">
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="halign">start</property>
-                            <property name="valign">start</property>
                             <property name="active">True</property>
-                            <signal name="state-set" handler="onHasPaddingStateSet" swapped="no"/>
+                            <property name="halign">start</property>
+                            <property name="margin-start">12</property>
+                            <property name="valign">start</property>
+                            <signal name="state-set" handler="onHasPaddingStateSet"/>
                           </object>
                         </child>
                       </object>
                     </child>
-                    <child type="label">
-                      <object class="GtkLabel">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">Message Padding</property>
-                      </object>
-                    </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">1</property>
-                  </packing>
-                </child>
-                <child>
-                  <placeholder/>
-                </child>
+                </property>
+                <property name="tab">
+                  <object class="GtkLabel">
+                    <property name="label" translatable="yes">Security</property>
+                  </object>
+                </property>
               </object>
-              <packing>
-                <property name="position">1</property>
-              </packing>
-            </child>
-            <child type="tab">
-              <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="label" translatable="yes">Security</property>
-              </object>
-              <packing>
-                <property name="position">1</property>
-                <property name="tab-fill">False</property>
-              </packing>
             </child>
             <child>
-              <object class="GtkBox" id="AppearenceBox">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="orientation">vertical</property>
-                <property name="spacing">25</property>
-                <child>
-                  <object class="GtkFrame">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="label-xalign">0</property>
-                    <property name="shadow-type">none</property>
+              <object class="GtkNotebookPage">
+                <property name="child">
+                  <object class="GtkBox" id="AppearenceBox">
+                    <property name="margin-bottom">5</property>
+                    <property name="margin-end">6</property>
+                    <property name="margin-start">6</property>
+                    <property name="margin-top">5</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">25</property>
                     <child>
-                      <object class="GtkAlignment">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="left-padding">12</property>
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
                         <child>
-                          <object class="GtkComboBoxText" id="theme_combo_box">
-                            <property name="visible">True</property>
-                            <property name="can-focus">False</property>
-                            <property name="active">0</property>
-                            <items>
-                              <item id="0" translatable="yes">System</item>
-                              <item id="1" translatable="yes">Light</item>
-                              <item id="2" translatable="yes">Dark</item>
-                            </items>
-                            <signal name="changed" handler="OnThemeComboBoxChanged" swapped="no"/>
+                          <object class="GtkLabel">
+                            <property name="label" translatable="yes">Theme</property>
+                            <property name="margin-bottom">5</property>
+                            <property name="margin-end">5</property>
+                            <property name="margin-start">5</property>
+                            <property name="margin-top">5</property>
+                            <property name="xalign">0</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkDropDown" id="theme_drop_down">
+                            <property name="margin-start">12</property>
+                            <property name="model">
+                              <object class="GtkStringList" id="theme_list">
+                                <items>
+                                  <item translatable="yes">System</item>
+                                  <item translatable="yes">Light</item>
+                                  <item translatable="yes">Dark</item>
+                                </items>
+                              </object>
+                            </property>
+                            <signal name="notify::selected" handler="onThemeChanged"/>
                           </object>
                         </child>
                       </object>
                     </child>
-                    <child type="label">
-                      <object class="GtkLabel">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="xpad">5</property>
-                        <property name="ypad">5</property>
-                        <property name="label" translatable="yes">Theme</property>
-                      </object>
-                    </child>
-                  </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">True</property>
-                    <property name="position">0</property>
-                  </packing>
-                </child>
-                <child>
-                  <object class="GtkFrame">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="label-xalign">0</property>
-                    <property name="shadow-type">none</property>
                     <child>
-                      <object class="GtkAlignment">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="left-padding">12</property>
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">5</property>
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="label" translatable="yes">Pretty Print</property>
+                            <property name="margin-start">5</property>
+                            <property name="xalign">0</property>
+                          </object>
+                        </child>
                         <child>
                           <object class="GtkSwitch" id="has_pretty_print">
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
                             <property name="halign">start</property>
+                            <property name="margin-start">12</property>
                             <property name="valign">start</property>
-                            <signal name="state-set" handler="onHasPrettyPrintStateSet" swapped="no"/>
+                            <signal name="state-set" handler="onHasPrettyPrintStateSet"/>
                           </object>
                         </child>
                       </object>
                     </child>
-                    <child type="label">
+                  </object>
+                </property>
+                <property name="tab">
+                  <object class="GtkLabel">
+                    <property name="label" translatable="yes">Appearence</property>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="homogeneous">True</property>
+            <property name="margin-bottom">6</property>
+            <property name="margin-end">6</property>
+            <property name="margin-start">6</property>
+            <property name="margin-top">6</property>
+            <property name="spacing">6</property>
+            <child>
+              <object class="GtkButton" id="btn_help">
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="pixel-size">75</property>
+                        <property name="resource">/org/onetimepadui/assets/icons/help.png</property>
+                      </object>
+                    </child>
+                    <child>
                       <object class="GtkLabel">
-                        <property name="name">hasPadding</property>
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">Pretty Print</property>
+                        <property name="label" translatable="yes">Help</property>
                       </object>
                     </child>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="fill">False</property>
-                    <property name="position">1</property>
-                  </packing>
-                </child>
+                </property>
+                <signal name="clicked" handler="onHelpClicked"/>
               </object>
-              <packing>
-                <property name="position">2</property>
-              </packing>
             </child>
-            <child type="tab">
-              <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="label" translatable="yes">Appearence</property>
+            <child>
+              <object class="GtkButton" id="about">
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="pixel-size">75</property>
+                        <property name="resource">/org/onetimepadui/assets/icons/info.png</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">About</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <signal name="clicked" handler="onAboutClicked"/>
               </object>
-              <packing>
-                <property name="position">2</property>
-                <property name="tab-fill">False</property>
-              </packing>
+            </child>
+            <child>
+              <object class="GtkButton" id="SaveButton">
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="pixel-size">75</property>
+                        <property name="resource">/org/onetimepadui/assets/icons/save.png</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Save</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <signal name="clicked" handler="onSaveClicked"/>
+              </object>
             </child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="position">1</property>
-          </packing>
         </child>
       </object>
-    </child>
+    </property>
+    <property name="default-height">260</property>
+    <property name="default-width">320</property>
+    <property name="title" translatable="yes">Preferences</property>
   </template>
 </interface>

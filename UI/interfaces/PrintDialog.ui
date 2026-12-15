@@ -1,140 +1,125 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated with glade 3.38.2 -->
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Cambalache 1.2.0 -->
 <interface>
-  <requires lib="gtk+" version="3.24"/>
-  <object class="GtkAdjustment" id="adjustment1">
-    <property name="upper">1000</property>
+  <!-- interface-name PrintDialog.ui -->
+  <!-- interface-copyright 2021-2022, 2026 James David Clarke; 2021 Leo Spratt; 2021 Ryan Jones; 2021 Shaina Anthony -->
+  <!-- interface-authors James David Clarke, Leo Spratt, Ryan Jones, Shaina Anthony -->
+  <!-- interface-license-id gpl_3_0 -->
+  <requires lib="gtk" version="4.10"/>
+  <object class="GtkAdjustment" id="pad_number_adjustment">
+    <property name="page-increment">10</property>
     <property name="step-increment">8</property>
-    <property name="page-increment">10</property>
+    <property name="upper">1000</property>
   </object>
-  <object class="GtkAdjustment" id="adjustment2">
-    <property name="upper">100</property>
-    <property name="step-increment">1</property>
-    <property name="page-increment">10</property>
-  </object>
-  <object class="GtkImage" id="image1">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/printer.ico</property>
-  </object>
-  <object class="GtkImage" id="image2">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/help.ico</property>
-  </object>
-  <object class="GtkImage" id="image3">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/close.ico</property>
-  </object>
-  <template class="PrintDialog" parent="GtkDialog">
-    <property name="can-focus">False</property>
-    <property name="title" translatable="yes">OTP Print Dialog</property>
-    <property name="default-width">250</property>
-    <property name="default-height">50</property>
-    <property name="icon">assets/icons/lock.ico</property>
-    <property name="type-hint">dialog</property>
-    <child internal-child="vbox">
+  <template class="PrintDialog" parent="GtkWindow">
+    <property name="child">
       <object class="GtkBox">
-        <property name="can-focus">False</property>
         <property name="orientation">vertical</property>
         <property name="spacing">2</property>
-        <child internal-child="action_area">
-          <object class="GtkButtonBox">
-            <property name="can-focus">False</property>
-            <property name="layout-style">end</property>
+        <child>
+          <object class="GtkBox">
+            <property name="margin-end">6</property>
+            <property name="margin-start">6</property>
+            <property name="margin-top">6</property>
+            <property name="orientation">vertical</property>
+            <property name="spacing">2</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Number of Pads</property>
+                <property name="xalign">0</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkSpinButton" id="pad_number">
+                <property name="adjustment">pad_number_adjustment</property>
+                <property name="margin-start">12</property>
+                <property name="numeric">True</property>
+                <signal name="value-changed" handler="onPadNumberChanged"/>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="halign">end</property>
+            <property name="homogeneous">True</property>
+            <property name="margin-bottom">6</property>
+            <property name="margin-end">6</property>
+            <property name="margin-start">6</property>
+            <property name="margin-top">6</property>
+            <property name="spacing">6</property>
             <child>
               <object class="GtkButton" id="help">
-                <property name="label" translatable="yes">Help</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image2</property>
-                <signal name="clicked" handler="onHelpClicked" swapped="no"/>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="pixel-size">75</property>
+                        <property name="resource">/org/onetimepadui/assets/icons/help.png</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Help</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <signal name="clicked" handler="onHelpClicked"/>
               </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">0</property>
-              </packing>
             </child>
             <child>
               <object class="GtkButton" id="printBtn">
-                <property name="label" translatable="yes">Print</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image1</property>
-                <signal name="clicked" handler="onPrintClicked" swapped="no"/>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="pixel-size">75</property>
+                        <property name="resource">/org/onetimepadui/assets/icons/printer.png</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Print</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <signal name="clicked" handler="onPrintClicked"/>
               </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">1</property>
-              </packing>
             </child>
             <child>
               <object class="GtkButton" id="close">
-                <property name="label">Close</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image3</property>
-                <signal name="clicked" handler="onCloseClicked" swapped="no"/>
-              </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">2</property>
-              </packing>
-            </child>
-          </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-            <property name="position">0</property>
-          </packing>
-        </child>
-        <child>
-          <object class="GtkFrame">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
-            <property name="label-xalign">0</property>
-            <property name="shadow-type">none</property>
-            <child>
-              <object class="GtkAlignment">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="left-padding">12</property>
-                <child>
-                  <object class="GtkSpinButton" id="pad_number">
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                    <property name="text" translatable="yes">0</property>
-                    <property name="adjustment">adjustment1</property>
-                    <signal name="value-changed" handler="onPadNumberChanged" swapped="no"/>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="pixel-size">75</property>
+                        <property name="resource">/org/onetimepadui/assets/icons/close.png</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Close</property>
+                      </object>
+                    </child>
                   </object>
-                </child>
-              </object>
-            </child>
-            <child type="label">
-              <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="label" translatable="yes">Number of Pads</property>
+                </property>
+                <signal name="clicked" handler="onCloseClicked"/>
               </object>
             </child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="position">0</property>
-          </packing>
-        </child>
-        <child>
-          <placeholder/>
         </child>
       </object>
-    </child>
+    </property>
+    <property name="default-height">50</property>
+    <property name="default-width">250</property>
+    <property name="title" translatable="yes">OTP Print Dialog</property>
   </template>
 </interface>

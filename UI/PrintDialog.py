@@ -1,30 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE)
 import gi
 
-from Core.Constants.Help import PRINT
-from Core import Printing
-from Core.Crypto.Keys import Generate
-
-from UI import HelpDialog
-from Core.PrettyPrint import grid_prettyfy
-from main import app_settings, resource
-from Core.Settings import CharsetTypes
-
-gi.require_version('Gtk', '3.0')
-gi.require_version('Gio', '2.0')
+gi.require_version('Gtk', '4.0')
 gi.require_version('Pango', '1.0')
 gi.require_version('PangoCairo', '1.0')
 
-
 from gi.repository import Gtk
-from gi.repository import Gio
 from gi.repository import Pango, PangoCairo
 
+from UI.Context import app_settings, RESOURCE_PREFIX
+from UI import HelpDialog
+from Core.Constants.Help import PRINT
+from Core import Printing
+from Core.Crypto.Keys import Generate
+from Core.PrettyPrint import grid_prettyfy
+from Core.Settings import CharsetTypes
 
-Gio.Resource._register(resource)
 
-
-@Gtk.Template(resource_path="/org/onetimepadui/UI/interfaces/PrintDialog.ui")
-class PrintDialog(Gtk.Dialog):
+@Gtk.Template(resource_path=RESOURCE_PREFIX + "/UI/interfaces/PrintDialog.ui")
+class PrintDialog(Gtk.Window):
     __gtype_name__ = "PrintDialog"
 
     pad_number = Gtk.Template.Child()
@@ -41,10 +36,8 @@ class PrintDialog(Gtk.Dialog):
             text_list.append(text)
         return text_list
 
-    def __init__(self):
-        super().__init__()
-        self.init_template()
-        self.text_list = self.populate_text_list(self.pad_number.get_value_as_int())
+    def __init__(self, application=None):
+        super().__init__(application=application)
         self.max_per_page = 8
         self.layout = []
         self.GRID_GROUP_N = 5
@@ -53,6 +46,8 @@ class PrintDialog(Gtk.Dialog):
         if app_settings.code_charset == CharsetTypes.EMOJI:
             self.GRID_GROUP_N = 4
             self.font_text = "Monospace 9"
+
+        self.text_list = self.populate_text_list(self.pad_number.get_value_as_int())
 
     def otp_print(self):
         p = Gtk.PrintOperation()
@@ -73,10 +68,8 @@ class PrintDialog(Gtk.Dialog):
         print_operation.set_n_pages(n_pages)
 
     def draw_page(self, print_operation, print_context, page_number):
-
         context = print_context.get_cairo_context()
         self.print_page(context, self.text_list, self.max_per_page, page_number)
-        print_operation.draw_page_finish()
 
     def print_page(self, context, text_list, max_per_page, current_page_n):
         d = dict()
@@ -113,8 +106,6 @@ class PrintDialog(Gtk.Dialog):
         self.text_list = self.populate_text_list(value)
 
 
-def main():
-    dialog = PrintDialog()
-    dialog.show()
-
-    Gtk.main()
+def main(parent):
+    dialog = PrintDialog(parent.get_application())
+    dialog.present()

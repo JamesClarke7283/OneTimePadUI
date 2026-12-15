@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE) */
 * {
     background-color: #D3D3D3;
     color: #000000;
@@ -8,6 +10,8 @@ label,
 switch slider {
     border: none;
     background-color: #a9a9a9;
+    /* GTK 4 themes draw buttons with a background image that would cover the colour */
+    background-image: none;
 }
 
 switch slider {

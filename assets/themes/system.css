@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE) */
+/* System theme: only keeps the (black) button icons readable when the desktop prefers a dark style. */
+@media (prefers-color-scheme: dark) {
+    button > box > image {
+        filter: invert(1);
+    }
+}

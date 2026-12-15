@@ -1,160 +1,87 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated with glade 3.38.2 -->
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Cambalache 1.2.0 -->
 <interface>
-  <requires lib="gtk+" version="3.24"/>
+  <!-- interface-name GenerateKeys.ui -->
+  <!-- interface-copyright 2021-2022, 2026 James David Clarke; 2021 Leo Spratt; 2021 Ryan Jones; 2021 Shaina Anthony -->
+  <!-- interface-authors James David Clarke, Leo Spratt, Ryan Jones, Shaina Anthony -->
+  <!-- interface-license-id gpl_3_0 -->
+  <requires lib="gtk" version="4.10"/>
   <object class="GtkAdjustment" id="adjustment">
+    <property name="page-increment">10</property>
+    <property name="step-increment">1</property>
     <property name="upper">1000</property>
     <property name="value">200</property>
-    <property name="step-increment">1</property>
-    <property name="page-increment">10</property>
   </object>
-  <object class="GtkEntryCompletion" id="entrycompletion1"/>
   <object class="GtkWindow">
-    <property name="can-focus">False</property>
-    <child>
+    <property name="child">
       <object class="GtkBox">
-        <property name="visible">True</property>
-        <property name="can-focus">False</property>
         <property name="orientation">vertical</property>
         <child>
-          <object class="GtkButtonBox">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
+          <object class="GtkBox">
+            <property name="halign">center</property>
             <property name="spacing">90</property>
-            <property name="layout-style">center</property>
             <child>
               <object class="GtkButton" id="generate">
                 <property name="label" translatable="yes">Generate</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
+                <property name="valign">end</property>
               </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">0</property>
-              </packing>
             </child>
             <child>
-              <object class="GtkFrame">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="label-xalign">0.5</property>
-                <property name="shadow-type">none</property>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">2</property>
                 <child>
-                  <object class="GtkAlignment">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="left-padding">12</property>
+                  <object class="GtkLabel">
+                    <property name="label" translatable="yes">Options</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="margin-start">12</property>
+                    <property name="spacing">6</property>
                     <child>
-                      <object class="GtkButtonBox">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <property name="layout-style">start</property>
-                        <child>
-                          <object class="GtkSpinButton" id="keyLength">
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="max-length">2000</property>
-                            <property name="width-chars">3</property>
-                            <property name="placeholder-text" translatable="yes">Key Length</property>
-                            <property name="completion">entrycompletion1</property>
-                            <property name="input-purpose">digits</property>
-                            <property name="adjustment">adjustment</property>
-                            <property name="climb-rate">1</property>
-                            <property name="value">200</property>
-                          </object>
-                          <packing>
-                            <property name="expand">True</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="GtkButton" id="charset">
-                            <property name="label" translatable="yes">Charset</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">True</property>
-                          </object>
-                          <packing>
-                            <property name="expand">True</property>
-                            <property name="fill">True</property>
-                            <property name="position">1</property>
-                          </packing>
-                        </child>
-                        <child>
-                          <object class="GtkButton" id="help">
-                            <property name="label" translatable="yes">Help</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">True</property>
-                            <property name="receives-default">True</property>
-                          </object>
-                          <packing>
-                            <property name="expand">True</property>
-                            <property name="fill">True</property>
-                            <property name="position">2</property>
-                          </packing>
-                        </child>
+                      <object class="GtkSpinButton" id="keyLength">
+                        <property name="adjustment">adjustment</property>
+                        <property name="climb-rate">1</property>
+                        <property name="numeric">True</property>
+                        <property name="tooltip-text" translatable="yes">Key Length</property>
+                        <property name="width-chars">3</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="charset">
+                        <property name="label" translatable="yes">Charset</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="help">
+                        <property name="label" translatable="yes">Help</property>
                       </object>
                     </child>
                   </object>
                 </child>
-                <child type="label">
-                  <object class="GtkLabel">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="label" translatable="yes">Options</property>
-                  </object>
-                </child>
               </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">1</property>
-              </packing>
             </child>
             <child>
               <object class="GtkButton" id="back">
                 <property name="label" translatable="yes">&lt;- MainMenu</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
+                <property name="valign">end</property>
               </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">2</property>
-              </packing>
             </child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="position">0</property>
-          </packing>
         </child>
         <child>
           <object class="GtkTextView">
-            <property name="width-request">200</property>
             <property name="height-request">200</property>
-            <property name="visible">True</property>
-            <property name="can-focus">True</property>
-            <property name="halign">baseline</property>
-            <property name="valign">baseline</property>
-            <property name="margin-left">10</property>
-            <property name="margin-right">10</property>
-            <property name="margin-top">10</property>
             <property name="margin-bottom">10</property>
+            <property name="margin-end">10</property>
+            <property name="margin-start">10</property>
+            <property name="margin-top">10</property>
+            <property name="vexpand">True</property>
+            <property name="width-request">200</property>
           </object>
-          <packing>
-            <property name="expand">True</property>
-            <property name="fill">True</property>
-            <property name="pack-type">end</property>
-            <property name="position">1</property>
-          </packing>
         </child>
       </object>
-    </child>
+    </property>
   </object>
 </interface>

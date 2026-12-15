@@ -1,39 +1,47 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE)
+import sys
+
 import gi
 
-from UI import MainMenu
-from Core.Settings import AppSettings, read, write
-from Core.Constants.Config import path
-
-import os
-
+gi.require_version('Gdk', '4.0')
+gi.require_version('Gtk', '4.0')
 gi.require_version('Gio', '2.0')
 
+from gi.repository import Gdk
+from gi.repository import Gtk
 from gi.repository import Gio
 
-file_path = path()
+from UI.Context import RESOURCE_PREFIX
+from UI import MainMenu
 
-base_path = os.path.abspath(os.path.dirname(__file__))
-resource_path = os.path.join(base_path, 'onetimepadui.gresource')
-resource = Gio.Resource.load(resource_path)
-
-Gio.Resource._register(resource)
+APPLICATION_ID = "org.onetimepadui"
 
 
-if file_path.exists() is not True:
-    app_settings = AppSettings()
-    write(str(file_path), app_settings)
-else:
-    app_settings = None
-    app_settings = read(file_path)
+class Application(Gtk.Application):
+
+    def __init__(self):
+        # NON_UNIQUE: every launch is its own process, so no session D-Bus is needed (Windows, macOS).
+        super().__init__(application_id=APPLICATION_ID, flags=Gio.ApplicationFlags.NON_UNIQUE)
+
+    def do_startup(self):
+        Gtk.Application.do_startup(self)
+
+        # GTK 4 windows take their icon from the icon theme, so expose the bundled icons to it.
+        icon_theme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default())
+        icon_theme.add_resource_path(RESOURCE_PREFIX + "/assets/icons")
+        Gtk.Window.set_default_icon_name("lock")
+
+    def do_activate(self):
+        window = self.get_active_window()
+        if window is None:
+            window = MainMenu.MainMenu(self)
+        window.present()
 
 
-def __init__():
-    global app_settings
-    global resource
-
-    win = MainMenu
-    win.main()
+def main():
+    return Application().run(sys.argv)
 
 
 if __name__ == "__main__":
-    __init__()
+    sys.exit(main())

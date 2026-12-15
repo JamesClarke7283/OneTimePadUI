@@ -1,19 +1,19 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE)
+import os
+
 import gi
 
-from UI import GenerateKeysDialog, CryptDialog, SettingsDialog
-from UI.ThemeLoader import load_theme
-from Core.KeyFile import core as keyfile
-from Core.Crypto.Keys.Generate import key_stream, key_stream_device
-from main import resource, app_settings
-
-gi.require_version('Gtk', '3.0')
-gi.require_version('Gio', '2.0')
+gi.require_version('Gtk', '4.0')
+gi.require_version('GLib', '2.0')
 
 from gi.repository import Gtk
-from gi.repository import Gio
+from gi.repository import GLib
 
-
-Gio.Resource._register(resource)
+from UI.Context import app_settings, RESOURCE_PREFIX
+from UI.ErrorDialog import ShowAlert
+from Core.KeyFile import core as keyfile
+from Core.Crypto.Keys.Generate import key_stream, key_stream_device
 
 
 def BulkGenKeys(length, quantity):
@@ -23,48 +23,41 @@ def BulkGenKeys(length, quantity):
             key = key_stream(length, app_settings.get_code_charset())
         else:
             key = key_stream_device(length, app_settings.rng_device_path,
-                                             app_settings.get_code_charset())
+                                    app_settings.get_code_charset())
         keys.append(key)
     return keys
 
 
-@Gtk.Template(resource_path="/org/onetimepadui/UI/interfaces/GenerateKeyfileDialog.ui")
-class GenerateKeyfile(Gtk.Dialog):
+@Gtk.Template(resource_path=RESOURCE_PREFIX + "/UI/interfaces/GenerateKeyfileDialog.ui")
+class GenerateKeyfile(Gtk.Window):
     __gtype_name__ = "GenerateKeyfile"
 
     key_length = Gtk.Template.Child()
     key_quantity = Gtk.Template.Child()
-    key_password_buffer = Gtk.Template.Child()
+    key_password = Gtk.Template.Child()
+    file_btn = Gtk.Template.Child()
 
-    def __init__(self):
-        super().__init__()
-        self.init_template()
+    def __init__(self, parent=None):
+        super().__init__(transient_for=parent)
         self.path = ""
         self.length = self.key_length.get_value_as_int()
         self.quantity = self.key_quantity.get_value_as_int()
-        self.password = self.key_password_buffer.get_text()
-
-        self.add_buttons(
-            Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_OK, Gtk.ResponseType.OK
-        )
+        self.password = self.key_password.get_text()
 
     @Gtk.Template.Callback()
     def onFileClicked(self, widget):
-        dialog = Gtk.FileChooserDialog(
-            title="Please choose a file to save", parent=self, action=Gtk.FileChooserAction.SAVE
-        )
-        dialog.add_buttons(
-            Gtk.STOCK_CANCEL,
-            Gtk.ResponseType.CANCEL,
-            Gtk.STOCK_OPEN,
-            Gtk.ResponseType.OK,
-        )
+        dialog = Gtk.FileDialog(title="Please choose a file to save", modal=True)
+        dialog.save(self, None, self.onFileChosen)
 
-        response = dialog.run()
-        if response == Gtk.ResponseType.OK:
-            self.path = dialog.get_filename()
+    def onFileChosen(self, dialog, result):
+        try:
+            file = dialog.save_finish(result)
+        except GLib.Error:
+            # The file dialog was dismissed
+            return
 
-        dialog.destroy()
+        self.path = file.get_path()
+        self.file_btn.set_label(os.path.basename(self.path))
 
     @Gtk.Template.Callback()
     def onLengthChanged(self, length_spin_button):
@@ -76,14 +69,24 @@ class GenerateKeyfile(Gtk.Dialog):
 
     @Gtk.Template.Callback()
     def onPasswordChanged(self, editable):
-        self.password = self.key_password_buffer.get_text()
+        self.password = self.key_password.get_text()
 
-def main():
-    dialog = GenerateKeyfile()
-    response = dialog.run()
-    if response == Gtk.ResponseType.OK:
-        keys = BulkGenKeys(dialog.length, dialog.quantity)
-        keyfile.save_keys(dialog.password, keys, dialog.path)
-        dialog.destroy()
+    @Gtk.Template.Callback()
+    def onCancelClicked(self, button):
+        self.destroy()
 
-    Gtk.main()
+    @Gtk.Template.Callback()
+    def onOkClicked(self, button):
+        try:
+            keys = BulkGenKeys(self.length, self.quantity)
+            keyfile.save_keys(self.password, keys, self.path)
+        except Exception as e:
+            ShowAlert(self, str(e))
+            return
+
+        self.destroy()
+
+
+def main(parent):
+    dialog = GenerateKeyfile(parent)
+    dialog.present()

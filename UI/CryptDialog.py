@@ -1,38 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE)
 import gi
 
-from UI import HelpDialog
-from Core.Constants.Help import CRYPT
-from Core.PrettyPrint import prettyfy, unprettyfy
-
-gi.require_version('Gdk', '3.0')
-gi.require_version('Gtk', '3.0')
+gi.require_version('Gtk', '4.0')
 gi.require_version('Gio', '2.0')
 
-from gi.overrides import Gdk
 from gi.repository import Gtk
 from gi.repository import Gio
 
-from Core.Crypto import OTP
-from UI.ErrorDialog import ShowAlert
+from UI.Context import app_settings, RESOURCE_PREFIX
+from UI import HelpDialog
 from UI import KeyfileChangePasswordDialog, KeyfileUseKeyDialog
-from main import app_settings, resource
+from UI.ErrorDialog import ShowAlert
+from Core.Constants.Help import CRYPT
+from Core.Crypto import OTP
+from Core.PrettyPrint import prettyfy, unprettyfy
 
 
-Gio.Resource._register(resource)
-
-
-@Gtk.Template(resource_path="/org/onetimepadui/UI/interfaces/CryptDialog.ui")
-class CryptDialog(Gtk.Dialog):
+@Gtk.Template(resource_path=RESOURCE_PREFIX + "/UI/interfaces/CryptDialog.ui")
+class CryptDialog(Gtk.Window):
     __gtype_name__ = "CryptDialog"
 
     output = Gtk.Template.Child()
     key_input = Gtk.Template.Child()
     msg_cipher_input = Gtk.Template.Child()
 
-    def __init__(self):
-        super().__init__()
-        self.init_template()
+    def __init__(self, application=None):
+        super().__init__(application=application)
         self.otp = OTP.Create(app_settings.get_code_charset(), app_settings.get_text_charset(), app_settings.has_padding)
+
+        # Actions behind the "File" menu (crypt.load-key, crypt.change-password).
+        actions = Gio.SimpleActionGroup()
+        for name, handler in (("load-key", self.onLoadKeyActivate),
+                              ("change-password", self.onChangePasswordActivate)):
+            action = Gio.SimpleAction.new(name, None)
+            action.connect("activate", handler)
+            actions.add_action(action)
+        self.insert_action_group("crypt", actions)
 
     def get_text(self, text_view):
         text_buffer = text_view.get_buffer()
@@ -65,11 +69,7 @@ class CryptDialog(Gtk.Dialog):
 
     @Gtk.Template.Callback()
     def onCopyClicked(self, button):
-        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
-        textbuffer = self.output.get_buffer()
-        start_iter, end_iter = textbuffer.get_start_iter(), textbuffer.get_end_iter()
-        text = textbuffer.get_text(start_iter, end_iter, True)
-        clipboard.set_text(text, -1)
+        self.get_clipboard().set(self.get_text(self.output))
 
     @Gtk.Template.Callback()
     def onHelpClicked(self, button):
@@ -79,18 +79,16 @@ class CryptDialog(Gtk.Dialog):
     def onCloseClicked(self, button):
         self.destroy()
 
-    @Gtk.Template.Callback()
-    def onChangePasswordActivate(self, menu_item):
-        KeyfileChangePasswordDialog.main()
+    def onChangePasswordActivate(self, action, parameter):
+        KeyfileChangePasswordDialog.main(self)
 
-    @Gtk.Template.Callback()
-    def onLoadKeyActivate(self, menu_item):
-        key = KeyfileUseKeyDialog.main()
+    def onLoadKeyActivate(self, action, parameter):
+        KeyfileUseKeyDialog.main(self, self.onKeyLoaded)
+
+    def onKeyLoaded(self, key):
         self.key_input.get_buffer().set_text(key)
 
 
-def main():
-    dialog = CryptDialog()
-    dialog.show()
-
-    Gtk.main()
+def main(parent):
+    dialog = CryptDialog(parent.get_application())
+    dialog.present()

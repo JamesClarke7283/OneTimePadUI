@@ -1,43 +1,32 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE)
 import gi
 
-from UI import GenerateKeysDialog, CryptDialog, SettingsDialog
-from UI.ThemeLoader import load_theme
-from main import resource
-
-gi.require_version('Gtk', '3.0')
-gi.require_version('Gio', '2.0')
+gi.require_version('Gtk', '4.0')
 
 from gi.repository import Gtk
-from gi.repository import Gio
+
+from UI.Context import RESOURCE_PREFIX
+from UI import GenerateKeysDialog, CryptDialog, SettingsDialog
+from UI.ThemeLoader import load_theme
 
 
-Gio.Resource._register(resource)
-
-
-@Gtk.Template(resource_path="/org/onetimepadui/UI/interfaces/MainMenu.ui")
-class MainMenu(Gtk.Window):
+@Gtk.Template(resource_path=RESOURCE_PREFIX + "/UI/interfaces/MainMenu.ui")
+class MainMenu(Gtk.ApplicationWindow):
     __gtype_name__ = "MainMenu"
 
-    def __init__(self):
-        super().__init__()
-        self.init_template()
+    def __init__(self, application):
+        super().__init__(application=application)
         load_theme()
 
     @Gtk.Template.Callback()
     def onKeygenClicked(self, button):
-        GenerateKeysDialog.main()
+        GenerateKeysDialog.main(self)
 
     @Gtk.Template.Callback()
     def onCryptClicked(self, button):
-        CryptDialog.main()
+        CryptDialog.main(self)
 
     @Gtk.Template.Callback()
     def onSettingsClicked(self, button):
-        SettingsDialog.main()
-
-
-def main():
-    window = MainMenu()
-    window.show()
-
-    Gtk.main()
+        SettingsDialog.main(self)
