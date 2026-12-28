@@ -1,39 +1,32 @@
-import gi
-
-
-from UI import PrintDialog, HelpDialog, GenerateKeyfileDialog
-from Core.Constants.Help import GENERATE_KEYS
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE)
 import os
 
-gi.require_version('Gdk', '3.0')
-gi.require_version('Gtk', '3.0')
-gi.require_version('Gio', '2.0')
+import gi
+
+gi.require_version('Gtk', '4.0')
 
 from gi.repository import Gtk
-from gi.overrides import Gdk
-from gi.repository import Gio
 
+from UI.Context import app_settings, RESOURCE_PREFIX
+from UI import PrintDialog, HelpDialog, GenerateKeyfileDialog
+from Core.Constants.Help import GENERATE_KEYS
 from Core.Crypto.Keys import Generate
 from Core.PrettyPrint import prettyfy
-from main import app_settings, resource
 from Core.Constants import Config
 from Core.Settings import write
 
 
-Gio.Resource._register(resource)
-
-
-@Gtk.Template(resource_path="/org/onetimepadui/UI/interfaces/GenerateKeysDialog.ui")
-class GenerateKeysDialog(Gtk.Dialog):
+@Gtk.Template(resource_path=RESOURCE_PREFIX + "/UI/interfaces/GenerateKeysDialog.ui")
+class GenerateKeysDialog(Gtk.Window):
     __gtype_name__ = "GenerateKeysDialog"
 
     key_output_view = Gtk.Template.Child()
     key_length = Gtk.Template.Child()
     print_btn = Gtk.Template.Child()
 
-    def __init__(self):
-        super().__init__()
-        self.init_template()
+    def __init__(self, application=None):
+        super().__init__(application=application)
 
         self.key_length.set_value(app_settings.key_length)
 
@@ -57,19 +50,18 @@ class GenerateKeysDialog(Gtk.Dialog):
 
     @Gtk.Template.Callback()
     def onCopyClicked(self, button):
-        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
         textbuffer = self.key_output_view.get_buffer()
         start_iter, end_iter = textbuffer.get_start_iter(), textbuffer.get_end_iter()
         text = textbuffer.get_text(start_iter, end_iter, True)
-        clipboard.set_text(text, -1)
+        self.get_clipboard().set(text)
 
     @Gtk.Template.Callback()
     def onPrintClicked(self, button):
-        PrintDialog.main()
+        PrintDialog.main(self)
 
     @Gtk.Template.Callback()
     def onFileClicked(self, button):
-        GenerateKeyfileDialog.main()
+        GenerateKeyfileDialog.main(self)
 
     @Gtk.Template.Callback()
     def onHelpClicked(self, button):
@@ -85,8 +77,6 @@ class GenerateKeysDialog(Gtk.Dialog):
         write(str(Config.path()), app_settings)
 
 
-def main():
-    dialog = GenerateKeysDialog()
-    dialog.show()
-
-    Gtk.main()
+def main(parent):
+    dialog = GenerateKeysDialog(parent.get_application())
+    dialog.present()

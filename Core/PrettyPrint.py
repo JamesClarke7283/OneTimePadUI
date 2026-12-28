@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE)
 def prettyfy(text):
     return ' '.join([text[i:i + 4] for i in range(0, len(text), 4)])
 

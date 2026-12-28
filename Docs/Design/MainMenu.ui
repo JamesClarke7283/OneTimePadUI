@@ -1,45 +1,32 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated with glade 3.38.2 -->
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Cambalache 1.2.0 -->
 <interface>
-  <requires lib="gtk+" version="3.24"/>
+  <!-- interface-name MainMenu.ui -->
+  <!-- interface-copyright 2021-2022, 2026 James David Clarke; 2021 Leo Spratt; 2021 Ryan Jones; 2021 Shaina Anthony -->
+  <!-- interface-authors James David Clarke, Leo Spratt, Ryan Jones, Shaina Anthony -->
+  <!-- interface-license-id gpl_3_0 -->
+  <requires lib="gtk" version="4.10"/>
   <object class="GtkWindow">
-    <property name="can-focus">False</property>
-    <property name="default-width">440</property>
-    <property name="default-height">250</property>
-    <child>
-      <object class="GtkButtonBox" id="buttonBox">
-        <property name="visible">True</property>
-        <property name="can-focus">False</property>
+    <property name="child">
+      <object class="GtkBox" id="buttonBox">
+        <property name="halign">center</property>
+        <property name="homogeneous">True</property>
         <property name="orientation">vertical</property>
         <property name="spacing">50</property>
-        <property name="layout-style">center</property>
+        <property name="valign">center</property>
         <child>
           <object class="GtkButton" id="keygen">
             <property name="label" translatable="yes">Generate Keys</property>
-            <property name="visible">True</property>
-            <property name="can-focus">True</property>
-            <property name="receives-default">True</property>
           </object>
-          <packing>
-            <property name="expand">True</property>
-            <property name="fill">True</property>
-            <property name="position">0</property>
-          </packing>
         </child>
         <child>
           <object class="GtkButton" id="crypto-decrypt">
             <property name="label" translatable="yes">Encrypt/Decrypt</property>
-            <property name="visible">True</property>
-            <property name="can-focus">True</property>
-            <property name="receives-default">True</property>
           </object>
-          <packing>
-            <property name="expand">True</property>
-            <property name="fill">True</property>
-            <property name="position">1</property>
-          </packing>
         </child>
       </object>
-    </child>
+    </property>
+    <property name="default-height">250</property>
+    <property name="default-width">440</property>
   </object>
 </interface>

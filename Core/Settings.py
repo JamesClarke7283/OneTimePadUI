@@ -1,9 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE)
 from enum import IntEnum
-from dataclasses import dataclass, asdict, fields
+from dataclasses import dataclass, asdict
 from Core.Constants import Charset
 from pathlib import Path
 import json
-import os
 
 
 class CharsetTypes(IntEnum):

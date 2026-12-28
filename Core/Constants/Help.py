@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE)
 GENERATE_KEYS = """Generate Keys Help
 
 Welcome to the Generate Keys feature of OneTimePad.

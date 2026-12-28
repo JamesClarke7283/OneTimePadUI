@@ -1,0 +1,7 @@
+# Same line endings on every platform: the shell scripts run in MSYS2 on Windows and the compiled
+# onetimepadui.gresource holds the interface files and themes byte for byte.
+* text=auto eol=lf
+
+*.gresource binary
+*.png binary
+*.ico binary

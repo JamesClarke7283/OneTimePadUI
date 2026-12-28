@@ -1,311 +1,256 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated with glade 3.38.2 -->
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Cambalache 1.2.0 -->
 <interface>
-  <requires lib="gtk+" version="3.24"/>
-  <object class="GtkAdjustment" id="CiphMsgAdjustment">
-    <property name="upper">100</property>
-    <property name="step-increment">1</property>
-    <property name="page-increment">10</property>
-  </object>
-  <object class="GtkAdjustment" id="KeyInputAdjustment">
-    <property name="upper">100</property>
-    <property name="step-increment">1</property>
-    <property name="page-increment">10</property>
-  </object>
-  <object class="GtkAdjustment" id="OutputAdjustment">
-    <property name="upper">100</property>
-    <property name="step-increment">1</property>
-    <property name="page-increment">10</property>
-  </object>
-  <object class="GtkImage" id="image1">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/lock.ico</property>
-  </object>
-  <object class="GtkImage" id="image2">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/unlock.ico</property>
-  </object>
-  <object class="GtkImage" id="image3">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/copy.ico</property>
-  </object>
-  <object class="GtkImage" id="image4">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/help.ico</property>
-  </object>
-  <object class="GtkImage" id="image5">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/close.ico</property>
-  </object>
-  <object class="GtkImage" id="image6">
-    <property name="visible">True</property>
-    <property name="can-focus">False</property>
-    <property name="resource">/org/onetimepadui/assets/icons/key.ico</property>
-  </object>
-  <object class="GtkTextBuffer" id="textbuffer1"/>
-  <template class="CryptDialog" parent="GtkDialog">
-    <property name="can-focus">False</property>
-    <property name="is-focus">True</property>
-    <property name="title" translatable="yes">Crypt</property>
-    <property name="default-width">450</property>
-    <property name="default-height">500</property>
-    <property name="icon">assets/icons/lock.ico</property>
-    <property name="type-hint">dialog</property>
-    <child internal-child="vbox">
+  <!-- interface-name CryptDialog.ui -->
+  <!-- interface-copyright 2021-2022, 2026 James David Clarke; 2021 Leo Spratt; 2021 Ryan Jones; 2021 Shaina Anthony -->
+  <!-- interface-authors James David Clarke, Leo Spratt, Ryan Jones, Shaina Anthony -->
+  <!-- interface-license-id gpl_3_0 -->
+  <requires lib="gio" version="2.0"/>
+  <requires lib="gtk" version="4.10"/>
+  <menu id="file_menu">
+    <section>
+      <item>
+        <attribute name="action">crypt.load-key</attribute>
+        <attribute name="label" translatable="yes">_Open</attribute>
+      </item>
+      <item>
+        <attribute name="action">crypt.change-password</attribute>
+        <attribute name="label" translatable="yes">Change Password</attribute>
+      </item>
+    </section>
+  </menu>
+  <template class="CryptDialog" parent="GtkWindow">
+    <property name="child">
       <object class="GtkBox">
-        <property name="can-focus">False</property>
         <property name="orientation">vertical</property>
         <property name="spacing">2</property>
-        <child internal-child="action_area">
-          <object class="GtkButtonBox">
-            <property name="can-focus">False</property>
-            <property name="layout-style">end</property>
-            <child>
-              <object class="GtkButton" id="close">
-                <property name="label">Close</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image5</property>
-                <signal name="clicked" handler="onCloseClicked" swapped="no"/>
-              </object>
-              <packing>
-                <property name="expand">True</property>
-                <property name="fill">True</property>
-                <property name="position">0</property>
-              </packing>
-            </child>
-          </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">False</property>
-            <property name="position">0</property>
-          </packing>
-        </child>
         <child>
-          <object class="GtkHeaderBar" id="cryptheader">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
+          <object class="GtkBox" id="cryptheader">
+            <property name="margin-bottom">6</property>
+            <property name="margin-end">6</property>
+            <property name="margin-start">6</property>
+            <property name="margin-top">6</property>
+            <property name="spacing">6</property>
             <child>
               <object class="GtkButton" id="btn_encrypt">
-                <property name="label" translatable="yes">Encrypt</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image1</property>
-                <signal name="clicked" handler="onEncryptClicked" swapped="no"/>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="pixel-size">75</property>
+                        <property name="resource">/org/onetimepadui/assets/icons/lock.png</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Encrypt</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <signal name="clicked" handler="onEncryptClicked"/>
               </object>
             </child>
             <child>
               <object class="GtkButton" id="btn_decrypt">
-                <property name="label" translatable="yes">Decrypt</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image2</property>
-                <signal name="clicked" handler="onDecryptClicked" swapped="no"/>
-              </object>
-              <packing>
-                <property name="position">1</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkButton" id="copy">
-                <property name="label">Copy</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image3</property>
-                <signal name="clicked" handler="onCopyClicked" swapped="no"/>
-              </object>
-              <packing>
-                <property name="position">2</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkMenuBar">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <child>
-                  <object class="GtkMenuItem">
-                    <property name="visible">True</property>
-                    <property name="can-focus">False</property>
-                    <property name="label" translatable="yes">_File</property>
-                    <property name="use-underline">True</property>
-                    <child type="submenu">
-                      <object class="GtkMenu">
-                        <property name="visible">True</property>
-                        <property name="can-focus">False</property>
-                        <child>
-                          <object class="GtkImageMenuItem" id="load_key">
-                            <property name="label">gtk-open</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">False</property>
-                            <property name="use-underline">True</property>
-                            <property name="use-stock">True</property>
-                            <signal name="activate" handler="onLoadKeyActivate" swapped="no"/>
-                          </object>
-                        </child>
-                        <child>
-                          <object class="GtkImageMenuItem" id="change_password">
-                            <property name="label" translatable="yes">Change Password</property>
-                            <property name="visible">True</property>
-                            <property name="can-focus">False</property>
-                            <property name="image">image6</property>
-                            <property name="use-stock">False</property>
-                            <signal name="activate" handler="onChangePasswordActivate" swapped="no"/>
-                          </object>
-                        </child>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="pixel-size">75</property>
+                        <property name="resource">/org/onetimepadui/assets/icons/unlock.png</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Decrypt</property>
                       </object>
                     </child>
                   </object>
-                </child>
+                </property>
+                <signal name="clicked" handler="onDecryptClicked"/>
               </object>
-              <packing>
-                <property name="position">3</property>
-              </packing>
+            </child>
+            <child>
+              <object class="GtkButton" id="copy">
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="pixel-size">75</property>
+                        <property name="resource">/org/onetimepadui/assets/icons/copy.png</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Copy</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <signal name="clicked" handler="onCopyClicked"/>
+              </object>
+            </child>
+            <child>
+              <object class="GtkMenuButton" id="file_menu_button">
+                <property name="label" translatable="yes">_File</property>
+                <property name="menu-model">file_menu</property>
+                <property name="use-underline">True</property>
+                <property name="valign">center</property>
+              </object>
             </child>
             <child>
               <object class="GtkButton" id="btn_help">
-                <property name="label">Help</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="receives-default">True</property>
-                <property name="image">image4</property>
-                <signal name="clicked" handler="onHelpClicked" swapped="no"/>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="pixel-size">75</property>
+                        <property name="resource">/org/onetimepadui/assets/icons/help.png</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Help</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <signal name="clicked" handler="onHelpClicked"/>
               </object>
-              <packing>
-                <property name="position">4</property>
-              </packing>
             </child>
           </object>
-          <packing>
-            <property name="expand">False</property>
-            <property name="fill">True</property>
-            <property name="position">0</property>
-          </packing>
         </child>
         <child>
-          <object class="GtkFrame" id="frame_key_input">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
-            <property name="label-xalign">0</property>
-            <property name="shadow-type">none</property>
+          <object class="GtkBox" id="frame_key_input">
+            <property name="margin-bottom">5</property>
+            <property name="margin-end">6</property>
+            <property name="margin-start">6</property>
+            <property name="margin-top">5</property>
+            <property name="orientation">vertical</property>
+            <property name="spacing">2</property>
+            <property name="vexpand">True</property>
             <child>
-              <object class="GtkScrolledWindow">
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="vadjustment">KeyInputAdjustment</property>
-                <property name="shadow-type">in</property>
-                <child>
-                  <object class="GtkTextView" id="key_input">
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                    <property name="vadjustment">KeyInputAdjustment</property>
-                    <property name="wrap-mode">char</property>
-                    <property name="input-hints">GTK_INPUT_HINT_EMOJI | GTK_INPUT_HINT_NONE</property>
-                  </object>
-                </child>
-              </object>
-            </child>
-            <child type="label">
               <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
                 <property name="label" translatable="yes">Key Input</property>
+                <property name="xalign">0</property>
               </object>
             </child>
-          </object>
-          <packing>
-            <property name="expand">True</property>
-            <property name="fill">True</property>
-            <property name="padding">5</property>
-            <property name="position">3</property>
-          </packing>
-        </child>
-        <child>
-          <object class="GtkFrame" id="frame_msg_cipher">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
-            <property name="label-xalign">0</property>
-            <property name="shadow-type">none</property>
             <child>
               <object class="GtkScrolledWindow">
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="vadjustment">CiphMsgAdjustment</property>
-                <property name="shadow-type">in</property>
-                <child>
-                  <object class="GtkTextView" id="msg_cipher_input">
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                    <property name="vadjustment">CiphMsgAdjustment</property>
+                <property name="child">
+                  <object class="GtkTextView" id="key_input">
+                    <property name="input-hints">emoji</property>
                     <property name="wrap-mode">char</property>
-                    <property name="buffer">textbuffer1</property>
-                    <property name="input-hints">GTK_INPUT_HINT_SPELLCHECK | GTK_INPUT_HINT_WORD_COMPLETION | GTK_INPUT_HINT_EMOJI | GTK_INPUT_HINT_NONE</property>
                   </object>
-                </child>
-              </object>
-            </child>
-            <child type="label">
-              <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="label" translatable="yes">Message/Ciphertext Input</property>
+                </property>
+                <property name="has-frame">True</property>
+                <property name="vexpand">True</property>
               </object>
             </child>
           </object>
-          <packing>
-            <property name="expand">True</property>
-            <property name="fill">True</property>
-            <property name="padding">5</property>
-            <property name="position">4</property>
-          </packing>
         </child>
         <child>
-          <object class="GtkFrame" id="frame_output">
-            <property name="visible">True</property>
-            <property name="can-focus">False</property>
-            <property name="label-xalign">0</property>
-            <property name="shadow-type">none</property>
+          <object class="GtkBox" id="frame_msg_cipher">
+            <property name="margin-bottom">5</property>
+            <property name="margin-end">6</property>
+            <property name="margin-start">6</property>
+            <property name="margin-top">5</property>
+            <property name="orientation">vertical</property>
+            <property name="spacing">2</property>
+            <property name="vexpand">True</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Message/Ciphertext Input</property>
+                <property name="xalign">0</property>
+              </object>
+            </child>
             <child>
               <object class="GtkScrolledWindow">
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="vadjustment">OutputAdjustment</property>
-                <property name="shadow-type">in</property>
-                <child>
+                <property name="child">
+                  <object class="GtkTextView" id="msg_cipher_input">
+                    <property name="input-hints">emoji|spellcheck|word-completion</property>
+                    <property name="wrap-mode">char</property>
+                  </object>
+                </property>
+                <property name="has-frame">True</property>
+                <property name="vexpand">True</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox" id="frame_output">
+            <property name="margin-bottom">5</property>
+            <property name="margin-end">6</property>
+            <property name="margin-start">6</property>
+            <property name="margin-top">5</property>
+            <property name="orientation">vertical</property>
+            <property name="spacing">2</property>
+            <property name="vexpand">True</property>
+            <child>
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">Output</property>
+                <property name="xalign">0</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkScrolledWindow">
+                <property name="child">
                   <object class="GtkTextView" id="output">
-                    <property name="visible">True</property>
-                    <property name="can-focus">True</property>
-                    <property name="vadjustment">OutputAdjustment</property>
                     <property name="editable">False</property>
                     <property name="wrap-mode">char</property>
                   </object>
-                </child>
-              </object>
-            </child>
-            <child type="label">
-              <object class="GtkLabel">
-                <property name="visible">True</property>
-                <property name="can-focus">False</property>
-                <property name="label" translatable="yes">Output</property>
+                </property>
+                <property name="has-frame">True</property>
+                <property name="vexpand">True</property>
               </object>
             </child>
           </object>
-          <packing>
-            <property name="expand">True</property>
-            <property name="fill">True</property>
-            <property name="padding">5</property>
-            <property name="position">5</property>
-          </packing>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="halign">end</property>
+            <property name="margin-bottom">6</property>
+            <property name="margin-end">6</property>
+            <property name="margin-start">6</property>
+            <property name="margin-top">6</property>
+            <child>
+              <object class="GtkButton" id="close">
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkImage">
+                        <property name="pixel-size">75</property>
+                        <property name="resource">/org/onetimepadui/assets/icons/close.png</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Close</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+                <signal name="clicked" handler="onCloseClicked"/>
+              </object>
+            </child>
+          </object>
         </child>
       </object>
-    </child>
+    </property>
+    <property name="default-height">500</property>
+    <property name="default-width">450</property>
+    <property name="title" translatable="yes">Crypt</property>
   </template>
 </interface>

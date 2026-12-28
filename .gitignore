@@ -8,9 +8,12 @@ __pycache__/
 
 # IDE
 /venv/
+/.venv/
 .idea
 
 # Pyinstaller
 /build
 /dist
-OneTimePadUI.spec
+
+# Release archives made by package.sh
+/release

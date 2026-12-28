@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2021-2026 The OneTimePadUI authors (see LICENSE)
 import unittest
 from Core.Crypto.Keys.Generate import key_stream_device
 from Core.Constants import Charset

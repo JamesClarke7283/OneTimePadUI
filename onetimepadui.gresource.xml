@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Cambalache 1.2.0 -->
+<gresources>
+  <gresource prefix="/org/onetimepadui">
+    <file>UI/interfaces/MainMenu.ui</file>
+    <file>UI/interfaces/CryptDialog.ui</file>
+    <file>UI/interfaces/GenerateKeysDialog.ui</file>
+    <file>UI/interfaces/GenerateKeyfileDialog.ui</file>
+    <file>UI/interfaces/KeyfileChangePasswordDialog.ui</file>
+    <file>UI/interfaces/KeyfileUseKeyDialog.ui</file>
+    <file>UI/interfaces/PrintDialog.ui</file>
+    <file>UI/interfaces/SettingsDialog.ui</file>
+    <file>assets/icons/copy.png</file>
+    <file>assets/icons/close.png</file>
+    <file>assets/icons/info.png</file>
+    <file>assets/icons/printer.png</file>
+    <file>assets/icons/settings.png</file>
+    <file>assets/icons/help.png</file>
+    <file>assets/icons/key.png</file>
+    <file>assets/icons/lock.png</file>
+    <file>assets/icons/save.png</file>
+    <file>assets/icons/unlock.png</file>
+    <file>assets/icons/file.png</file>
+    <file>assets/icons/file-plus.png</file>
+    <file>assets/themes/dark.css</file>
+    <file>assets/themes/light.css</file>
+    <file>assets/themes/system.css</file>
+  </gresource>
+</gresources>
