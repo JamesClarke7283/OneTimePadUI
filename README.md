@@ -115,9 +115,9 @@ git push origin v2.1.0
 
 The Linux build runs in a container (`ubuntu:24.04`). The macOS and Windows builds run on the runners
 tagged `macos` and `windows`, other tags can be set with the CI/CD variables `MACOS_RUNNER_TAG` and
-`WINDOWS_RUNNER_TAG` (an empty value skips that system). These two builds install what they need on
-the runner itself: GTK 4 and PyGObject with Homebrew on macOS (Homebrew has to be there already),
-MSYS2 in `C:\msys64` on Windows (it is downloaded by the first build if it is missing).
+`WINDOWS_RUNNER_TAG` (an empty value skips that system). They get GTK 4 and PyGObject themselves: from
+conda-forge into the build directory on macOS, from MSYS2 in `C:\msys64` on Windows (it is installed
+by the first build if it is missing).
 
 # License
 

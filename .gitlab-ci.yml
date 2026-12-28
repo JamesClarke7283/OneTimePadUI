@@ -20,7 +20,7 @@ workflow:
     - when: always
 
 variables:
-  # Tags of the runners that build for macOS (shell executor with Homebrew) and for Windows
+  # Tags of the runners that build for macOS (shell executor) and for Windows
   # (PowerShell). Other tags can be set in Settings > CI/CD > Variables, for example
   # saas-macos-medium-m1 and saas-windows-medium-amd64 for the hosted runners of GitLab.com.
   # An empty value skips that platform.
@@ -89,12 +89,23 @@ build:macos:
       when: never
     - !reference [.build, rules]
   variables:
-    HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    # GTK 4, PyGObject and PyInstaller come from conda-forge. micromamba puts them in the project
+    # directory, so nothing has to be installed on the runner and no administrator is needed.
+    MAMBA_ROOT_PREFIX: $CI_PROJECT_DIR/.micromamba
+    OTP_NO_VENV: "1"
   script:
-    # A runner started as a service does not have Homebrew in its PATH
-    - export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-    - brew install gtk4 pygobject3 adwaita-icon-theme librsvg
-    - PYTHON="$(brew --prefix)/bin/python3" ./build.sh
+    - if [ "$(uname -m)" = arm64 ]; then platform=osx-arm64; else platform=osx-64; fi
+    - curl -fsSL -o micromamba "https://github.com/mamba-org/micromamba-releases/releases/latest/download/micromamba-$platform"
+    - chmod +x micromamba
+    - >
+      ./micromamba create -y -q -n build -c conda-forge --override-channels
+      python pygobject pycairo pynacl pyinstaller pillow
+      gtk4 glib-tools adwaita-icon-theme librsvg
+    - ./micromamba run -n build ./build.sh
+    # The program has to start and to keep running, kill fails if it is already gone
+    - HOME="$(mktemp -d)" dist/OneTimePadUI.app/Contents/MacOS/OneTimePadUI & pid=$!
+    - sleep 15
+    - kill "$pid"
     - ./package.sh "${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}"
 
 build:windows:
@@ -136,7 +147,18 @@ build:windows:
       & $bash -lc "pacman --noconfirm -Syuu"
       & $bash -lc "pacman --noconfirm -S --needed $packages"
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      & $bash -lc "./build.sh && ./package.sh '$version'"
+      & $bash -lc "./build.sh"
+      if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      # The program has to start and to keep running. PyInstaller shows a crash in a message box.
+      $app = Start-Process -PassThru dist\OneTimePadUI.exe
+      Start-Sleep 20
+      $exited = $app.HasExited
+      $running = Get-Process OneTimePadUI -ErrorAction SilentlyContinue
+      $titles = ($running | ForEach-Object { $_.MainWindowTitle } | Where-Object { $_ }) -join ", "
+      $running | Stop-Process -Force
+      Write-Host "Started OneTimePadUI.exe, exited: $exited, windows: $titles"
+      if ($exited -or $titles -match "exception|error") { exit 1 }
+      & $bash -lc "./package.sh '$version'"
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 release:
