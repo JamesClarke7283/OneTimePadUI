@@ -9,7 +9,9 @@
 #
 # Linux and Windows get a single executable (dist/OneTimePadUI[.exe]), macOS an application
 # bundle (dist/OneTimePadUI.app).
+import ctypes.util
 import importlib.util
+import os
 import sys
 
 sys.path.insert(0, SPECPATH)
@@ -17,6 +19,20 @@ from Core.Constants import About
 
 NAME = "OneTimePadUI"
 ICON = "assets/icons/lock.ico"
+
+if sys.platform == "darwin":
+    # The typelibs of conda-forge name their libraries without a directory. PyInstaller looks these
+    # up with find_library, which only knows the directories of the system on macOS.
+    find_system_library = ctypes.util.find_library
+
+    def find_library(name):
+        for file_name in (name, name + ".dylib"):
+            path = os.path.join(sys.base_prefix, "lib", file_name)
+            if os.path.isfile(path):
+                return path
+        return find_system_library(name)
+
+    ctypes.util.find_library = find_library
 
 a = Analysis(
     ["main.py"],
