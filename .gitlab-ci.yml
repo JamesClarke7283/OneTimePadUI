@@ -100,13 +100,24 @@ build:macos:
     - >
       ./micromamba create -y -q -n build -c conda-forge --override-channels
       python pygobject pycairo pynacl pyinstaller pillow
-      gtk4 glib adwaita-icon-theme librsvg
+      gtk4 glib gobject-introspection adwaita-icon-theme librsvg
     - ./micromamba run -n build ./build.sh
-    - OTP_REQUIRE_UI_TESTS=1 ./micromamba run -n build python -m unittest discover Tests/ -p '*_test.py'
-    # The program has to start and to keep running, kill fails if it is already gone
-    - HOME="$(mktemp -d)" dist/OneTimePadUI.app/Contents/MacOS/OneTimePadUI & pid=$!
-    - sleep 15
-    - kill "$pid"
+    # Try the interface and start the program that was built. This needs a desktop session, so
+    # without one (a runner started as a background service) a failure is only a warning.
+    - |
+      check() {
+        OTP_REQUIRE_UI_TESTS=1 perl -e 'alarm 180; exec @ARGV' \
+          ./micromamba run -n build python -m unittest discover Tests/ -p '*_test.py' || return 1
+        HOME="$(mktemp -d)" dist/OneTimePadUI.app/Contents/MacOS/OneTimePadUI &
+        pid=$!
+        sleep 15
+        kill "$pid"
+      }
+      session="$(launchctl managername)"
+      if check; then echo "The interface works (session: $session)"
+      elif [ "$session" = Aqua ]; then exit 1
+      else echo "WARNING: the interface is not checked, this runner has no desktop (session: $session)"
+      fi
     - ./package.sh "${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}"
 
 build:windows:
@@ -150,13 +161,16 @@ build:windows:
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       & $bash -lc "./build.sh"
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      # Try the interface with the Python of MSYS2 and then the program that was built
-      & $bash -lc "OTP_REQUIRE_UI_TESTS=1 timeout 180 python -m unittest discover Tests/ -p '*_test.py'"
-      $tests = $LASTEXITCODE
-      & $bash -lc "python Tests/Interface/windows_start.py dist/OneTimePadUI.exe"
-      $start = $LASTEXITCODE
-      Write-Host "Exit codes: tests $tests, start $start"
-      if ($tests -ne 0 -or $start -ne 0) { exit 1 }
+      # Try the interface with the Python of MSYS2 and then the program that was built. GTK can not
+      # open a display without a desktop session, which a runner started as a service does not have.
+      if ([Environment]::UserInteractive) {
+        & $bash -lc "OTP_REQUIRE_UI_TESTS=1 timeout 180 python -m unittest discover Tests/ -p '*_test.py'"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        & $bash -lc "python Tests/Interface/windows_start.py dist/OneTimePadUI.exe"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      } else {
+        Write-Host "WARNING: the interface is not checked, this runner is a service without a desktop"
+      }
       & $bash -lc "./package.sh '$version'"
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
