@@ -119,6 +119,10 @@ tagged `macos` and `windows`, other tags can be set with the CI/CD variables `MA
 conda-forge into the build directory on macOS, from MSYS2 in `C:\msys64` on Windows (it is installed
 by the first build if it is missing).
 
+Both builds also run the interface tests and start the program they built. That needs a desktop, so
+it is left out with a warning in the job log on a runner that is a background service. To have it
+checked, run `gitlab-runner run` in the session of a signed in user instead.
+
 # License
 
 Copyright (C) 2021-2022, 2026 James David Clarke  
